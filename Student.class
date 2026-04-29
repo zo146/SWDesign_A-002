@@ -1,0 +1,40 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class Student extends User {
+    private String studentId;
+    private List<Course> enrolledCourses = new ArrayList<>();
+
+    public Student(String id, String password, String name, String studentId) {
+        super(id, password, name);
+        this.studentId = studentId;
+    }
+
+    public void registerStudent() {
+        System.out.println(getName() + " 학생 등록 완료");
+    }
+
+    public Student viewStudentInfo() {
+        return this;
+    }
+
+    public boolean applyForCourse(Course course) {
+        // 제약 조건: 3~5개 과목만 수강 가능
+        if (enrolledCourses.size() >= 5) {
+            System.out.println("최대 수강 가능 과목(5개)을 초과했습니다.");
+            return false;
+        }
+        
+        if (course.addStudent(this)) {
+            enrolledCourses.add(course);
+            return true;
+        }
+        return false;
+    }
+
+    public List<Course> viewGrades() {
+        return enrolledCourses;
+    }
+
+    public String getStudentId() { return studentId; }
+}

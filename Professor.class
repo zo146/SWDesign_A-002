@@ -1,0 +1,35 @@
+import java.util.ArrayList;
+import java.util.List;
+
+public class Professor extends User {
+    private String professorId;
+    private List<Course> managedCourses = new ArrayList<>();
+
+    public Professor(String id, String password, String name, String professorId) {
+        super(id, password, name);
+        this.professorId = professorId;
+    }
+
+    public void registerProfessor() {
+        System.out.println(getName() + " 교수 등록 완료");
+    }
+
+    public void registerCourse(String courseId, String courseName) {
+        if (managedCourses.size() >= 3) {
+            System.out.println("교수당 최대 3개의 과목만 관리할 수 있습니다.");
+            return;
+        }
+        Course newCourse = new Course(courseId, courseName, this.professorId);
+        managedCourses.add(newCourse);
+    }
+
+    public String inputScore(Course course, Student student, int score) {
+        // 해당 교수가 관리하는 과목인지 확인
+        if (course.getProfessorId().equals(this.professorId)) {
+            return course.assignScoreAndGrade(student.getStudentId(), score);
+        }
+        return "권한이 없습니다.";
+    }
+
+    public String getProfessorId() { return professorId; }
+}
